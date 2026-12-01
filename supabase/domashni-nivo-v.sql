@@ -58,6 +58,38 @@ on conflict (slug) do update set
 
 
 -- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Шестнайсет модулни уравнения от сборника. Почти всяко има по ДВА корена, затова всяка задача казва какво се иска — по-големия корен или сбора на двата. И в двата случая трябват и двата корена.
+-- sort_order е същият като на hw7-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw7-moduli-v',
+   'Домашно — Модулни уравнения · ниво В група',
+   'homework',
+   'homework_7_moduli_v.html',
+   'Домашно за 7. клас, ниво В група: шестнайсет модулни уравнения от сборника — от основния вид до уравнения с два модула и с формулите за съкратено умножение под модула.',
+   16,
+   false,
+   118,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{7}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
 -- Десет уравнения, в които първо се развива по формула. Квадратите се унищожават сами — важното е да не се бърза с преместването. Последните две питат нещо друго.
 -- sort_order е същият като на hw7-w15: трите листа за темата стоят
 -- в една седмица и се подреждат по име.
