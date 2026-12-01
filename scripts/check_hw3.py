@@ -115,6 +115,17 @@ def main():
         #  брой и си го обявяват. Проверката пита листа, не предполага.
         trqbva = spec.get('broi', 10)
         ok('[%s] %d задачи' % (k, trqbva), len(qs) == trqbva, len(qs))
+
+        #  Където задачата е преписана от сборник и отговорникът е под
+        #  ръка, той се пази тук и се сверява. Това е четвърти, съвсем
+        #  независим източник: сборникът не знае нищо за сметките ми.
+        for q in qs:
+            if not q.get('kniga'):
+                continue
+            moi, knijen = num(q['a']), num(q['kniga'])
+            ok('[%s] отговорът съвпада с отговорника (%s)' % (k, q['kniga']),
+               moi is not None and knijen is not None and moi == knijen,
+               '%s срещу %s' % (q['a'], q['kniga']))
         seen = {}
         for i, q in enumerate(qs, 1):
             total += 1
