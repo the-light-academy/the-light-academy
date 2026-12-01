@@ -12,6 +12,19 @@
 общинските кръгове. Десет на лист, подредени от „трудна“ към „много
 трудна“, всяка с една идея, която трябва да се види.
 
+Листът може и да не е „по-трудната версия на седмицата“. Четири полета
+го правят отделен:
+
+    ime       свое заглавие вместо темата на седмицата
+    klas      6 или 7 (по подразбиране 6)
+    prefiks   '' маха „Домашно — “ (например при диагностика)
+    nivo      ' · 30 минути' вместо ' · ниво В група'
+    broi      колко задачи има листът (по подразбиране десет)
+
+Заглавието се сглобява на ЕДНО място — функцията zaglavie() — и същата
+се ползва от scripts/gen_hw3_sql.py, за да не се разминат страницата и
+редът в базата.
+
 Задачите стоят в scripts/hw3/zadachi.py. Пуска се така:
 
     python3 scripts/build_hw3.py            # всички теми
@@ -31,6 +44,17 @@ from build_hw2 import engine, js, jsnum, plain_h1   # noqa: E402
 from hw3.zadachi import TEMI                        # noqa: E402
 
 NIVO = ' · ниво В група'
+
+
+def zaglavie(spec: dict, osnovno: str = '') -> str:
+    """Заглавието на листа — едно и също на страницата и в базата.
+
+    По подразбиране: „Домашно — <темата на седмицата> · ниво В група“.
+    Лист със свое `ime` носи него; лист, който не е домашно (например
+    диагностика), занулява `prefiks` и си слага свой `nivo`.
+    """
+    tema = spec['ime'] if spec.get('ime') else osnovno.split('—', 1)[1].strip()
+    return spec.get('prefiks', 'Домашно — ') + tema + spec.get('nivo', NIVO)
 
 
 def block(qs: list, kind: str = 'frac') -> str:
@@ -88,10 +112,9 @@ def build(spec: dict) -> str:
         sys.exit(spec['base'] + ': няма <title>')
     if NIVO in m.group(1) or ' · ниво 2' in m.group(1):
         sys.exit(spec['base'] + ': това вече е лист от по-горно ниво')
-    if spec.get('ime'):
-        #  Листът не е просто по-трудната версия на седмицата, а отделна
-        #  тема — затова си носи свое заглавие.
-        novo = 'Домашно — ' + spec['ime'] + NIVO + ' — 6. клас · The Light Academy'
+    if spec.get('ime') or spec.get('prefiks') is not None or spec.get('klas'):
+        novo = '{} — {}. клас · The Light Academy'.format(
+            zaglavie(spec, m.group(1)), spec.get('klas', 6))
     else:
         novo = m.group(1).replace(' — 6. клас', NIVO + ' — 6. клас', 1)
     out = out.replace(m.group(0), '<title>' + novo + '</title>', 1)
@@ -104,8 +127,10 @@ def build(spec: dict) -> str:
     if not m:
         sys.exit(spec['base'] + ': няма <h1>')
     glava = spec['ime'] if spec.get('ime') else plain_h1(m.group(1))
+    opashka = spec.get('nivo', NIVO).strip()
     out = out.replace(m.group(0), '<h1>' + glava +
-                      ' <em>· ниво В група</em></h1>', 1)
+                      (' <em>' + opashka + '</em>' if opashka else '') +
+                      '</h1>', 1)
     m = re.search(r'<div class="subhead">(.*?)</div>', out, re.S)
     if not m:
         sys.exit(spec['base'] + ': няма ред под заглавието')

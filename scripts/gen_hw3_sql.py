@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from hw3.zadachi import TEMI as WEEKS      # noqa: E402
+from build_hw3 import zaglavie             # noqa: E402
 
 SQL = (ROOT / 'supabase' / 'assignments.sql').read_text(encoding='utf-8')
 
@@ -38,12 +39,14 @@ def short(sub: str) -> str:
 
 def main() -> None:
     out = ["""-- =====================================================================
---  Третото ниво на домашните в 6. клас — „ниво В група“
+--  Третото ниво на домашните — „ниво В група“, и диагностиките
 --  ---------------------------------------------------------------------
 --  Към всяка тема от 6. клас има и трети лист — „ниво В група“: десет
 --  състезателни задачи от вида, който се дава на Иван Салабашев,
---  Европейско кенгуру и на общинските кръгове. Страниците се сглобяват
---  от scripts/build_hw3.py, а задачите стоят в scripts/hw3/zadachi.py.
+--  Европейско кенгуру и на общинските кръгове. Тук влизат и отделните
+--  по-трудни листове за 7. клас, и диагностиките (kind = 'exam').
+--  Страниците се сглобяват от scripts/build_hw3.py, а задачите стоят в
+--  scripts/hw3/zadachi.py.
 --
 --  Този файл е другата половина: без ред в assignments резултатът няма
 --  къде да се запише. Седмицата и подредбата са същите като на основния
@@ -70,9 +73,9 @@ def main() -> None:
             continue
         #  Листовете с „ime“ не са по-трудната версия на седмицата, а
         #  отделна тема в същата седмица — затова си носят свое име и
-        #  застават веднага след нея в подредбата.
-        tema = (spec['ime'] if spec.get('ime')
-                else base['title'].split('—', 1)[1].strip())
+        #  застават веднага след нея в подредбата. Заглавието идва от
+        #  build_hw3.zaglavie, за да е същото като на страницата.
+        pulno = zaglavie(spec, '— ' + base['title'].split('—', 1)[1].strip())
         out.append("""
 -- 6. клас, седмица %(week)d — ТРЕТИ лист за същата тема: ниво В група.
 -- %(note)s
@@ -83,8 +86,8 @@ insert into public.assignments
    week, subject_id, grades)
 values
   ('%(slug)s',
-   'Домашно — %(tema)s · ниво В група',
-   'homework',
+   '%(titul)s',
+   '%(kind)s',
    '%(url)s',
    '%(desc)s',
    %(points)d,
@@ -92,7 +95,7 @@ values
    %(sort)d,
    %(week)d,
    (select id from public.subjects where slug = 'matematika'),
-   '{6}')
+   '{%(klas)d}')
 on conflict (slug) do update set
   title       = excluded.title,
   kind        = excluded.kind,
@@ -106,14 +109,21 @@ on conflict (slug) do update set
   -- published нарочно липсва тук: то се управлява от таблото.
 """ % {
             'week': base['week'], 'baseslug': base['slug'],
+            'titul': pulno.replace("'", "''"),
+            'kind': spec.get('kind', 'homework'),
+            'klas': spec.get('klas', 6),
             'note': short(spec['sub']) + '.',
-            'slug': spec['slug'], 'tema': tema, 'url': spec['out'],
+            'slug': spec['slug'], 'url': spec['out'],
             #  Листовете с „ime“ си носят готово описание; за
             #  останалите то се прави от подзаглавието, както досега.
             'desc': (spec['desc'] if spec.get('ime')
                      else short(spec['sub'])).replace("'", "''"),
             'points': len(spec['qs']),
-            'sort': base['sort'] + (1 if spec.get('ime') else 0),
+            #  Листовете със свое име застават СЛЕД листа на седмицата.
+            #  Ако са повече от един в същата седмица, всеки си носи
+            #  отместване, за да не се подреждат на едно и също място.
+            'sort': base['sort'] + spec.get('otmestvane',
+                                            1 if spec.get('ime') else 0),
         })
 
     out.append("""

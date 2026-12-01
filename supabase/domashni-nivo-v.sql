@@ -1,10 +1,12 @@
 -- =====================================================================
---  Третото ниво на домашните в 6. клас — „ниво В група“
+--  Третото ниво на домашните — „ниво В група“, и диагностиките
 --  ---------------------------------------------------------------------
 --  Към всяка тема от 6. клас има и трети лист — „ниво В група“: десет
 --  състезателни задачи от вида, който се дава на Иван Салабашев,
---  Европейско кенгуру и на общинските кръгове. Страниците се сглобяват
---  от scripts/build_hw3.py, а задачите стоят в scripts/hw3/zadachi.py.
+--  Европейско кенгуру и на общинските кръгове. Тук влизат и отделните
+--  по-трудни листове за 7. клас, и диагностиките (kind = 'exam').
+--  Страниците се сглобяват от scripts/build_hw3.py, а задачите стоят в
+--  scripts/hw3/zadachi.py.
 --
 --  Този файл е другата половина: без ред в assignments резултатът няма
 --  къде да се запише. Седмицата и подредбата са същите като на основния
@@ -21,6 +23,70 @@
 --    · supabase/subjects.sql
 --    · supabase/assignments.sql   (основните листове)
 -- =====================================================================
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Петнайсет задачи за трийсет минути. Подредени са по теми, за да се види не само колко, а къде. Няма подсказки — решението се показва чак след проверката.
+-- sort_order е същият като на hw7-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('test7-diagnostika-s15',
+   'Диагностика: всичко до седмица 15 · 30 минути',
+   'exam',
+   'diagnostika_7_s15.html',
+   'Диагностика за 7. клас, 30 минути, 15 задачи в шест блока: рационални числа и степени, едночлени, многочлени, формулите за съкратено умножение, разлагане на множители и уравнения.',
+   15,
+   false,
+   117,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{7}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Десет уравнения, в които първо се развива по формула. Квадратите се унищожават сами — важното е да не се бърза с преместването. Последните две питат нещо друго.
+-- sort_order е същият като на hw7-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw7-w15v',
+   'Домашно — Сложни уравнения с формулите · ниво В група',
+   'homework',
+   'homework_7_w15v.html',
+   'Домашно за 7. клас, ниво В група: уравнения, в които първо се развива по формулите за съкратено умножение, квадратите се унищожават и остава линейно уравнение. Включва и уравнение тъждество, и уравнение без решение.',
+   10,
+   false,
+   116,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{7}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
 
 
 -- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
