@@ -172,8 +172,16 @@ def main():
             #  Повечето листове са „ниво В група“, но не всички: един
             #  лист може да е диагностика и да си носи свой надпис.
             nadpis = spec.get('nivo', ' · ниво В група').strip()
-            ok('[%s] заглавието казва „%s“' % (k, nadpis),
-               nadpis in html, nadpis)
+            if nadpis:
+                ok('[%s] заглавието казва „%s“' % (k, nadpis),
+                   nadpis in html, nadpis)
+            else:
+                #  Лист без надпис за ниво е за ЦЕЛИЯ клас — не бива да
+                #  носи „ниво В група“ отникъде.
+                m2 = re.search(r'<title>(.*?)</title>', html, re.S)
+                ok('[%s] заглавието НЕ казва „ниво В група“' % k,
+                   'ниво В група' not in (m2.group(1) if m2 else ''),
+                   m2.group(1) if m2 else '')
             ok('[%s] заглавието е за %d. клас' % (k, spec.get('klas', 6)),
                '%d. клас' % spec.get('klas', 6) in html)
             ok('[%s] slug-ът е новият' % k,
