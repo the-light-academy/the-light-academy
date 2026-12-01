@@ -23,6 +23,38 @@
 -- =====================================================================
 
 
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Пет уравнения от сборника. Всяко иска различно движение.
+-- sort_order е същият като на hw6-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw6-uravneniq-drobi-v',
+   'Домашно — Сложни уравнения с дроби · ниво В група',
+   'homework',
+   'homework_6_uravneniq_drobi_v.html',
+   'Домашно за 6. клас, ниво В група: пет сложни уравнения с дроби и скоби — с десетични коефициенти, смесени числа и отрицателни знаменатели.',
+   5,
+   false,
+   404,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{6}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
 -- 6. клас, седмица 1 — ТРЕТИ лист за същата тема: ниво В група.
 -- Десет състезателни задачи за дробите. Тук не се пресмята дълго — тук се мисли. Всяка задача има една идея; намериш ли я, сметката е кратка.
 -- sort_order е същият като на hw6-w01: трите листа за темата стоят

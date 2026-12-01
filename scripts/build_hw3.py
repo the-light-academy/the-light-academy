@@ -88,9 +88,13 @@ def build(spec: dict) -> str:
         sys.exit(spec['base'] + ': няма <title>')
     if NIVO in m.group(1) or ' · ниво 2' in m.group(1):
         sys.exit(spec['base'] + ': това вече е лист от по-горно ниво')
-    out = out.replace(m.group(0), '<title>' +
-                      m.group(1).replace(' — 6. клас', NIVO + ' — 6. клас', 1) +
-                      '</title>', 1)
+    if spec.get('ime'):
+        #  Листът не е просто по-трудната версия на седмицата, а отделна
+        #  тема — затова си носи свое заглавие.
+        novo = 'Домашно — ' + spec['ime'] + NIVO + ' — 6. клас · The Light Academy'
+    else:
+        novo = m.group(1).replace(' — 6. клас', NIVO + ' — 6. клас', 1)
+    out = out.replace(m.group(0), '<title>' + novo + '</title>', 1)
 
     out = re.sub(r'<meta name="description" content="[^"]*" />',
                  '<meta name="description" content="' + spec['desc'] + '" />',
@@ -99,7 +103,8 @@ def build(spec: dict) -> str:
     m = re.search(r'<h1>(.*?)</h1>', out, re.S)
     if not m:
         sys.exit(spec['base'] + ': няма <h1>')
-    out = out.replace(m.group(0), '<h1>' + plain_h1(m.group(1)) +
+    glava = spec['ime'] if spec.get('ime') else plain_h1(m.group(1))
+    out = out.replace(m.group(0), '<h1>' + glava +
                       ' <em>· ниво В група</em></h1>', 1)
     m = re.search(r'<div class="subhead">(.*?)</div>', out, re.S)
     if not m:
