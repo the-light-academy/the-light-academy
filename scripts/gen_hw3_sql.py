@@ -68,7 +68,11 @@ def main() -> None:
         if not base:
             missing.append(spec['base'])
             continue
-        tema = base['title'].split('—', 1)[1].strip()
+        #  Листовете с „ime“ не са по-трудната версия на седмицата, а
+        #  отделна тема в същата седмица — затова си носят свое име и
+        #  застават веднага след нея в подредбата.
+        tema = (spec['ime'] if spec.get('ime')
+                else base['title'].split('—', 1)[1].strip())
         out.append("""
 -- 6. клас, седмица %(week)d — ТРЕТИ лист за същата тема: ниво В група.
 -- %(note)s
@@ -104,8 +108,12 @@ on conflict (slug) do update set
             'week': base['week'], 'baseslug': base['slug'],
             'note': short(spec['sub']) + '.',
             'slug': spec['slug'], 'tema': tema, 'url': spec['out'],
-            'desc': short(spec['sub']).replace("'", "''"),
-            'points': len(spec['qs']), 'sort': base['sort'],
+            #  Листовете с „ime“ си носят готово описание; за
+            #  останалите то се прави от подзаглавието, както досега.
+            'desc': (spec['desc'] if spec.get('ime')
+                     else short(spec['sub'])).replace("'", "''"),
+            'points': len(spec['qs']),
+            'sort': base['sort'] + (1 if spec.get('ime') else 0),
         })
 
     out.append("""
