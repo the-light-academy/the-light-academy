@@ -171,6 +171,18 @@ def main():
             html = out.read_text(encoding='utf-8')
             #  Повечето листове са „ниво В група“, но не всички: един
             #  лист може да е диагностика и да си носи свой надпис.
+            #  Броят в долната лента е зазидан в разметката — трябва
+            #  да е пренаписан на истинския, иначе детето решава
+            #  дванайсет задачи и вижда „12/10 верни“.
+            m3 = re.search(r'<b id="scoreNow">0</b>/(\d+) верни', html)
+            ok('[%s] долната лента казва %d задачи' % (k, len(qs)),
+               m3 is not None and int(m3.group(1)) == len(qs),
+               m3.group(1) if m3 else 'няма я')
+            m4 = re.search(r'id="progressLabel">0 / (\d+) отговорени', html)
+            ok('[%s] лентата с напредъка казва %d задачи' % (k, len(qs)),
+               m4 is not None and int(m4.group(1)) == len(qs),
+               m4.group(1) if m4 else 'няма я')
+
             nadpis = spec.get('nivo', ' · ниво В група').strip()
             if nadpis:
                 ok('[%s] заглавието казва „%s“' % (k, nadpis),
