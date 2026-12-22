@@ -1,10 +1,11 @@
 -- =====================================================================
---  Третото ниво на домашните — „ниво В група“, и диагностиките
+--  Допълнителните листове: „ниво В група“, диагностики и коледните
 --  ---------------------------------------------------------------------
 --  Към всяка тема от 6. клас има и трети лист — „ниво В група“: десет
 --  състезателни задачи от вида, който се дава на Иван Салабашев,
 --  Европейско кенгуру и на общинските кръгове. Тук влизат и отделните
---  по-трудни листове за 7. клас, и диагностиките.
+--  по-трудни листове за 7. клас, диагностиките и коледните листове за
+--  5., 6. и 7. клас.
 --  Страниците се сглобяват от scripts/build_hw3.py, а задачите стоят в
 --  scripts/hw3/zadachi.py.
 --
@@ -41,6 +42,390 @@ values
    15,
    false,
    117,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{7}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- В опаковачната работилница всичко се брои и подрежда. Десет задачи върху делимостта — признаците, простите числа и разлагането.
+-- sort_order е същият като на hw5-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw5-koleda-1',
+   'Домашно — Коледа 1 · Опаковачната работилница',
+   'homework',
+   'homework_5_koleda_1.html',
+   'Коледно домашно за 5. клас: делимост, признаци за делимост, прости и съставни числа, разлагане на прости множители.',
+   10,
+   false,
+   701,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{5}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Елфите делят панделки, режат ленти и наглеждат звънците. Десет задачи върху НОД и НОК — половината са текстови.
+-- sort_order е същият като на hw5-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw5-koleda-2',
+   'Домашно — Коледа 2 · Кутиите на елфите',
+   'homework',
+   'homework_5_koleda_2.html',
+   'Коледно домашно за 5. клас: най-голям общ делител, най-малко общо кратно и текстови задачи с тях.',
+   10,
+   false,
+   702,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{5}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Сладкишът се дели, подаръците се броят на части. Десет задачи върху обикновените дроби. Отговорите се пишат например като 19/24 или 4 7/12.
+-- sort_order е същият като на hw5-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw5-koleda-3',
+   'Домашно — Коледа 3 · Коледният сладкиш',
+   'homework',
+   'homework_5_koleda_3.html',
+   'Коледно домашно за 5. клас: обикновени дроби — съкращаване, сравняване, събиране, изваждане, умножение и част от число.',
+   10,
+   false,
+   703,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{5}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Дванайсет задачи за трийсет минути, по четири от всеки блок. Няма подсказки — решението се показва след проверката.
+-- sort_order е същият като на hw5-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('test5-koleda',
+   'Коледен тест · Полетът на шейната · 30 минути',
+   'homework',
+   'test5_koleda.html',
+   'Коледен тест за 5. клас, 30 минути, 12 задачи в три блока: делимост, НОД и НОК, обикновени дроби. Целият материал до седмица 15.',
+   12,
+   false,
+   704,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{5}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- На Северния полюс термометърът рядко е над нулата. Десет задачи върху отрицателните числа, абсолютната стойност, събирането и изваждането.
+-- sort_order е същият като на hw6-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw6-koleda-1',
+   'Домашно — Коледа 1 · Термометърът на Северния полюс',
+   'homework',
+   'homework_6_koleda_1.html',
+   'Коледно домашно за 6. клас: положителни и отрицателни числа, абсолютна стойност, събиране и изваждане на рационални числа.',
+   10,
+   false,
+   711,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{6}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- В склада се броят, делят и оценяват. Десет задачи върху умножението и делението на рационални числа, процентите и координатната система.
+-- sort_order е същият като на hw6-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw6-koleda-2',
+   'Домашно — Коледа 2 · Складът на елфите',
+   'homework',
+   'homework_6_koleda_2.html',
+   'Коледно домашно за 6. клас: умножение и деление на рационални числа, част от число и процент, координатна система.',
+   10,
+   false,
+   712,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{6}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Светлинките се умножават по гирлянди, а уравненията искат ред. Десет задачи върху степените и уравненията.
+-- sort_order е същият като на hw6-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw6-koleda-3',
+   'Домашно — Коледа 3 · Светлинките на елхата',
+   'homework',
+   'homework_6_koleda_3.html',
+   'Коледно домашно за 6. клас: степени с естествен показател, действия със степени, стандартен запис и линейни уравнения със скоби.',
+   10,
+   false,
+   713,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{6}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Дванайсет задачи за трийсет минути, по четири от всеки блок. Няма подсказки — решението се показва след проверката.
+-- sort_order е същият като на hw6-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('test6-koleda',
+   'Коледен тест · Полетът на шейната · 30 минути',
+   'homework',
+   'test6_koleda.html',
+   'Коледен тест за 6. клас, 30 минути, 12 задачи в три блока: рационални числа, проценти и координатна система, степени и уравнения.',
+   12,
+   false,
+   714,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{6}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- По чертежите се смятат дължини и площи, а те са изрази с букви. Десет задачи върху едночлените и многочлените.
+-- sort_order е същият като на hw7-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw7-koleda-1',
+   'Домашно — Коледа 1 · Чертежите на работилницата',
+   'homework',
+   'homework_7_koleda_1.html',
+   'Коледно домашно за 7. клас: едночлени, многочлени, събиране, изваждане и умножение на многочлени.',
+   10,
+   false,
+   721,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{7}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Елфите не смятат дълго — използват формулите. Десет задачи върху съкратеното умножение, включително четири за пресмятане наум.
+-- sort_order е същият като на hw7-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw7-koleda-2',
+   'Домашно — Коледа 2 · Формулите на елфите',
+   'homework',
+   'homework_7_koleda_2.html',
+   'Коледно домашно за 7. клас: квадрат на сбор и на разлика, разлика на квадрати и пресмятане наум с формулите.',
+   10,
+   false,
+   722,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{7}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Разопаковането е обратното на умножението.
+-- sort_order е същият като на hw7-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw7-koleda-3',
+   'Домашно — Коледа 3 · Разопаковане',
+   'homework',
+   'homework_7_koleda_3.html',
+   'Коледно домашно за 7. клас: разлагане на множители — изнасяне, групиране и по формулите — и уравнения със скоби и дроби.',
+   10,
+   false,
+   723,
+   15,
+   (select id from public.subjects where slug = 'matematika'),
+   '{7}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
+-- Дванайсет задачи за трийсет минути, по четири от всеки блок. Няма подсказки — решението се показва след проверката.
+-- sort_order е същият като на hw7-w15: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('test7-koleda',
+   'Коледен тест · Полетът на шейната · 30 минути',
+   'homework',
+   'test7_koleda.html',
+   'Коледен тест за 7. клас, 30 минути, 12 задачи в три блока: едночлени и многочлени, формулите за съкратено умножение, разлагане и уравнения.',
+   12,
+   false,
+   724,
    15,
    (select id from public.subjects where slug = 'matematika'),
    '{7}')

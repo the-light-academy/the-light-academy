@@ -148,6 +148,21 @@ def build(spec: dict) -> str:
         sys.exit(spec['base'] + ': не намирам блока със задачите')
     out = out[:i] + block(spec['qs'], engine(base)) + out[j + len('\n];'):]
 
+    #  Общият брой задачи е ЗАЗИДАН в разметката на основния лист
+    #  („0/10 верни“). Лист с друг брой трябва да го поправи, иначе
+    #  детето решава дванайсет и вижда „12/10 верни“.
+    kolko = len(spec['qs'])
+    nov, broi_zamenи = re.subn(r'(<b id="scoreNow">0</b>/)\d+( верни)',
+                               r'\g<1>' + str(kolko) + r'\g<2>', out)
+    if broi_zamenи != 1:
+        sys.exit(spec['base'] + ': не намирам броя в долната лента')
+    out = nov
+    nov, broi_zamenи = re.subn(r'(id="progressLabel">0 / )\d+( отговорени)',
+                               r'\g<1>' + str(kolko) + r'\g<2>', out)
+    if broi_zamenи != 1:
+        sys.exit(spec['base'] + ': не намирам броя в лентата с напредъка')
+    out = nov
+
     out = out.replace('<style>', '<!-- Лист „ниво В група“ към ' + spec['base'] +
                       ' — сглобен от scripts/build_hw3.py. Не го пипай на ръка:\n'
                       '     задачите се редактират в scripts/hw3/zadachi.py. -->\n<style>', 1)
