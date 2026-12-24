@@ -1,0 +1,108 @@
+# Пуска промените в supabase/ срещу базата автоматично.
+#
+# Какво трябва веднъж, за да заработи:
+#   GitHub → Settings → Secrets and variables → Actions → New secret
+#   име:      SUPABASE_DB_URL
+#   стойност: връзката към базата от Supabase → Project Settings →
+#             Database → Connection string → РАЗДЕЛ „Session pooler“
+#
+#   ВАЖНО: трябва именно Session pooler. Прекият адрес
+#   (db.<проект>.supabase.co) работи само по IPv6, а машините на
+#   GitHub са по IPv4 и връзката просто виси.
+#
+# Кое се пуска и кое не решава scripts/pusni_sql.sh — там е описано.
+# Накратко: само файловете направо в supabase/, без schema*.sql, без
+# еднократните и без нищо с разрушителна команда.
+
+name: Supabase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/*.sql'
+  workflow_dispatch:
+    inputs:
+      fail:
+        description: 'Кой файл да се пусне (например supabase/domashni-nivo-v.sql)'
+        required: true
+        type: string
+      na_sucho:
+        description: 'На сухо — пробва, но не променя нищо'
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: supabase-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pusni:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Кои файлове са се променили
+        id: fajlove
+        env:
+          SUBITIE: ${{ github.event_name }}
+          RUCHEN_FAIL: ${{ inputs.fail }}
+          PREDI: ${{ github.event.before }}
+          SEGA: ${{ github.sha }}
+        run: |
+          if [ "$SUBITIE" = "workflow_dispatch" ]; then
+            spisuk="$RUCHEN_FAIL"
+          elif [ -z "$PREDI" ] || [ "$PREDI" = "0000000000000000000000000000000000000000" ]; then
+            #  Първо качване на клона — няма с какво да се сравни.
+            spisuk=$(git show --name-only --diff-filter=d --format= "$SEGA" \
+                     -- 'supabase/*.sql' | tr '\n' ' ')
+          else
+            spisuk=$(git diff --name-only --diff-filter=d "$PREDI" "$SEGA" \
+                     -- 'supabase/*.sql' | tr '\n' ' ')
+          fi
+          echo "Променени: ${spisuk:-(нищо)}"
+          echo "spisuk=$spisuk" >> "$GITHUB_OUTPUT"
+
+      - name: Слага psql
+        if: steps.fajlove.outputs.spisuk != ''
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+
+      - name: Пуска SQL-ите
+        if: steps.fajlove.outputs.spisuk != ''
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SPISUK: ${{ steps.fajlove.outputs.spisuk }}
+          SUBITIE: ${{ github.event_name }}
+          NA_SUCHO: ${{ inputs.na_sucho }}
+        run: |
+          #  Без pipefail провалът на скрипта се губи в тръбата към tee
+          #  и стъпката минава за успешна.
+          set -o pipefail
+          if [ -z "${SUPABASE_DB_URL:-}" ]; then
+            echo 'Ключът SUPABASE_DB_URL още не е сложен в Secrets.' \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+            echo 'Нищо не е пуснато. Настройката е описана най-горе в този файл.' \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo '## Supabase'
+            echo
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          suho=''
+          if [ "$SUBITIE" = "workflow_dispatch" ] && [ "$NA_SUCHO" = "true" ]; then
+            suho='--na-sucho'
+          fi
+          # shellcheck disable=SC2086
+          bash scripts/pusni_sql.sh $suho $SPISUK \
+            2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Нямаше какво да се пуска
+        if: steps.fajlove.outputs.spisuk == ''
+        run: echo 'В това качване няма променени файлове в supabase/.' \
+               >> "$GITHUB_STEP_SUMMARY"
