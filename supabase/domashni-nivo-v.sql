@@ -61,6 +61,134 @@ on conflict (slug) do update set
   -- published нарочно липсва тук: то се управлява от таблото.
 
 
+-- 6. клас, седмица 17 — ТРЕТИ лист за същата тема: ниво В група.
+-- Десет задачи с едната формула.
+-- sort_order е същият като на hw7-w17: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw7-dvijenie-lesni',
+   'Домашно — Текстови задачи от движение · лесни',
+   'homework',
+   'homework_7_dvijenie_lesni.html',
+   'Домашно за 7. клас: текстови задачи от движение, лесно ниво — път, скорост и време с едно тяло, и първи задачи със среща.',
+   10,
+   false,
+   731,
+   17,
+   (select id from public.subjects where slug = 'matematika'),
+   '{7}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 17 — ТРЕТИ лист за същата тема: ниво В група.
+-- Десет задачи, в които телата са две или условията се менят.
+-- sort_order е същият като на hw7-w17: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('hw7-dvijenie-sredni',
+   'Домашно — Текстови задачи от движение · средни',
+   'homework',
+   'homework_7_dvijenie_sredni.html',
+   'Домашно за 7. клас: текстови задачи от движение, средно ниво — среща, догонване, движение по и срещу течение, средна скорост.',
+   10,
+   false,
+   732,
+   17,
+   (select id from public.subjects where slug = 'matematika'),
+   '{7}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 17 — ТРЕТИ лист за същата тема: ниво В група.
+-- Дванайсет задачи за един учебен час. По четири от всеки блок. Няма подсказки — решението се показва след проверката.
+-- sort_order е същият като на hw6-w17: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('kr6-srok1-nachinaeshti',
+   'Класна работа · първи срок · начинаещи',
+   'exam',
+   'klasna_6_nachinaeshti.html',
+   'Класна работа за 6. клас, първи срок, ниво начинаещи: 12 задачи в три блока — рационални числа, част от число и степени, уравнения и координатна система.',
+   12,
+   false,
+   741,
+   17,
+   (select id from public.subjects where slug = 'matematika'),
+   '{6}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
+-- 6. клас, седмица 17 — ТРЕТИ лист за същата тема: ниво В група.
+-- Дванайсет задачи за един учебен час. По четири от всеки блок. Няма подсказки — решението се показва след проверката.
+-- sort_order е същият като на hw6-w17: трите листа за темата стоят
+-- в една седмица и се подреждат по име.
+insert into public.assignments
+  (slug, title, kind, url, description, max_points, published, sort_order,
+   week, subject_id, grades)
+values
+  ('kr6-srok1-naprednali',
+   'Класна работа · първи срок · напреднали',
+   'exam',
+   'klasna_6_naprednali.html',
+   'Класна работа за 6. клас, първи срок, ниво напреднали: 12 задачи в три блока — рационални числа, проценти и степени, уравнения със скоби и координатна система.',
+   12,
+   false,
+   742,
+   17,
+   (select id from public.subjects where slug = 'matematika'),
+   '{6}')
+on conflict (slug) do update set
+  title       = excluded.title,
+  kind        = excluded.kind,
+  url         = excluded.url,
+  description = excluded.description,
+  max_points  = excluded.max_points,
+  sort_order  = excluded.sort_order,
+  week        = excluded.week,
+  subject_id  = excluded.subject_id,
+  grades      = excluded.grades;
+  -- published нарочно липсва тук: то се управлява от таблото.
+
+
 -- 6. клас, седмица 15 — ТРЕТИ лист за същата тема: ниво В група.
 -- В опаковачната работилница всичко се брои и подрежда. Десет задачи върху делимостта — признаците, простите числа и разлагането.
 -- sort_order е същият като на hw5-w15: трите листа за темата стоят
