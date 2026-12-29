@@ -3298,3 +3298,8 @@ TEMI['u7_moduli_v'] = {
 from hw3.koleda import KOLEDA            # noqa: E402
 
 TEMI.update(KOLEDA)
+
+#  Движението за 7. клас и класните работи за 6. клас.
+from hw3.dvijenie_klasna import TEMI_DOP    # noqa: E402
+
+TEMI.update(TEMI_DOP)
