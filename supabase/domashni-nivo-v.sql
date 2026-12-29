@@ -1727,13 +1727,14 @@ on conflict (slug) do update set
 
 
 -- Какво има в базата сега ----------------------------------------------
---  По един ред на лист: основният, ниво 2 и ниво В група един под друг.
-select a.week                                as sedmica,
+--  Всички листове, които този файл управлява — по класове и по ред.
+select a.grades::text                        as klas,
+       a.week                                as sedmica,
+       case when a.kind = 'exam' then 'изпит' else 'домашно' end as vid,
        a.title                               as list,
        a.max_points                          as tochki,
        case when a.published then 'да' else 'не' end as v_biblioteka
   from public.assignments a
- where a.kind = 'homework'
-   and a.grades @> '{6}'
- order by a.week, a.title;
+ where a.slug in ('test7-diagnostika-s15', 'hw7-dvijenie-lesni', 'hw7-dvijenie-sredni', 'kr6-srok1-nachinaeshti', 'kr6-srok1-naprednali', 'hw5-koleda-1', 'hw5-koleda-2', 'hw5-koleda-3', 'test5-koleda', 'hw6-koleda-1', 'hw6-koleda-2', 'hw6-koleda-3', 'test6-koleda', 'hw7-koleda-1', 'hw7-koleda-2', 'hw7-koleda-3', 'test7-koleda', 'hw7-moduli', 'hw7-moduli-v', 'hw7-w15v', 'hw6-uravneniq-drobi-v', 'hw6-w01v', 'hw6-w02v', 'hw6-w02-geo-v', 'hw6-w04v', 'hw6-w05v', 'hw6-w06v', 'hw6-w07v', 'hw6-w08v', 'hw6-w09v', 'hw6-w10v', 'hw6-w11v', 'hw6-w12v', 'hw6-w13v', 'hw6-w14v', 'hw6-w15v', 'hw6-w16v', 'hw6-w17v', 'hw6-w19v', 'hw6-w20v', 'hw6-w21v', 'hw6-w22v', 'hw6-w23v', 'hw6-w24v', 'hw6-w25v', 'hw6-w26v', 'hw6-w27v', 'hw6-w28v', 'hw6-w29v', 'hw6-w30v', 'hw6-w31v', 'hw6-w32v', 'hw6-w34v')
+ order by a.grades::text, a.sort_order, a.title;
 

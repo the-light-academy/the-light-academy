@@ -69,12 +69,14 @@ def main() -> None:
 -- =====================================================================
 """]
     missing = []
+    slugove = []
     for k in sorted(WEEKS):
         spec = WEEKS[k]
         base = ROWS.get(spec['base'])
         if not base:
             missing.append(spec['base'])
             continue
+        slugove.append("'" + spec['slug'] + "'")
         #  Листовете с „ime“ не са по-трудната версия на седмицата, а
         #  отделна тема в същата седмица — затова си носят свое име и
         #  застават веднага след нея в подредбата. Заглавието идва от
@@ -131,19 +133,23 @@ on conflict (slug) do update set
                 'otmestvane', 1 if spec.get('ime') else 0)),
         })
 
+    #  Справката изброява ТОЧНО листовете от този файл — иначе
+    #  изглежда като пълен списък, а пропуска изпитите и другите
+    #  класове, и човек си мисли, че нещо не е минало.
     out.append("""
 
 -- Какво има в базата сега ----------------------------------------------
---  По един ред на лист: основният, ниво 2 и ниво В група един под друг.
-select a.week                                as sedmica,
+--  Всички листове, които този файл управлява — по класове и по ред.
+select a.grades::text                        as klas,
+       a.week                                as sedmica,
+       case when a.kind = 'exam' then 'изпит' else 'домашно' end as vid,
        a.title                               as list,
        a.max_points                          as tochki,
        case when a.published then 'да' else 'не' end as v_biblioteka
   from public.assignments a
- where a.kind = 'homework'
-   and a.grades @> '{6}'
- order by a.week, a.title;
-""")
+ where a.slug in (SLUGOVE)
+ order by a.grades::text, a.sort_order, a.title;
+""".replace('SLUGOVE', ', '.join(slugove)))
 
     if missing:
         sys.exit('няма ред в assignments.sql за: ' + ', '.join(missing))
