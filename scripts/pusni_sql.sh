@@ -57,6 +57,31 @@ if [ -z "${SUPABASE_DB_URL:-}" ]; then
   exit 1
 fi
 
+#  ── проверка на връзката, преди да се вика psql ─────────────────────
+#  При Session pooler потребителят е „postgres.<код на проекта>“, не
+#  просто „postgres“. Сбърка ли се, psql казва само „password
+#  authentication failed“ и човек търси грешката в паролата.
+#  Паролата никъде не се изписва.
+hostut="${SUPABASE_DB_URL##*@}"
+bez_shema="${SUPABASE_DB_URL#*://}"
+potrebitel="${bez_shema%%:*}"
+case "$hostut" in
+  *pooler.supabase.com*)
+    if [ "$potrebitel" = "postgres" ]; then
+      echo "ГРЕШКА: при Session pooler потребителят трябва да е" >&2
+      echo "        postgres.<кода на проекта>, а в ключа стои само „postgres“." >&2
+      echo "        Низът идва от Supabase → Project Settings → Database →" >&2
+      echo "        Connection string → раздел „Session pooler“." >&2
+      exit 1
+    fi
+    ;;
+  *db.*.supabase.co*)
+    echo "ВНИМАНИЕ: това е прекият адрес, който работи само по IPv6." >&2
+    echo "          Машините на GitHub са по IPv4 и връзката ще увисне." >&2
+    echo "          Вземи низа от раздела „Session pooler“." >&2
+    ;;
+esac
+
 #  ── отсяване ────────────────────────────────────────────────────────
 za_puskane=()
 preskochen=()
