@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пробна матура по математика — 7. клас, първи срок · The Light Academy</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Пробна матура по математика за 7. клас върху материала от първия срок: два модула по 90 минути, задачи от официалните тестове на НВО 2020–2026. За ученици с профил в платформата." />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Pacifico&display=swap');
+
+/* The academy's palette. The roles are the ones this sheet already had --
+   "pencil" is the second voice next to the accent -- but the values are the
+   site's: cream ground, white cards, navy and amber and nothing else.
+
+   Two of them are split on purpose. Amber at #F7AD19 is a fill colour; on
+   white it reads at 1.9:1, which is fine behind a button and unreadable as
+   text. Anything written in amber uses --accent-ink instead. */
+:root{
+  --ink:#16233F;
+  --ink-soft:#55658A;
+  --paper:#FFFDF7;
+  --paper-raised:#FFFFFF;
+  --grid:#EFE3CC;
+  --accent:#F7AD19;
+  --accent-ink:#925A08;
+  --accent-soft:#FFF4DC;
+  --pencil:#1B2E52;
+  --pencil-soft:#E7EDFA;
+  --success:#16603A;
+  --success-soft:#E9F7EF;
+  --error:#93231F;
+  --error-soft:#FBEAE9;
+  --shadow: 220 45% 20%;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/100% 42px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/42px 100%,
+    var(--paper);
+  color:var(--ink);
+  font-family:'Nunito', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* The platform's bar, hand-written here: this sheet is self-contained and
+   loading portal.css would fight it over body, fonts and the ground. Same
+   shape as portal.html — who this is, where they are, the way out. */
+.tlp-bar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:14px; height:64px; padding:0 clamp(14px,4vw,28px);
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,0.6);
+  box-shadow:0 8px 32px hsl(var(--shadow) / 0.07);
+}
+.tlp-bar__left{ display:flex; align-items:center; gap:12px; min-width:0; }
+.tlp-bar__logo{
+  display:flex; align-items:center; gap:10px; flex:none;
+  font-family:'Pacifico', cursive; font-size:1.3rem; line-height:1;
+  color:#8C641B; text-decoration:none; white-space:nowrap;
+}
+.tlp-bar__logo img{ width:34px; height:34px; border-radius:50%; object-fit:cover; display:block; }
+.tlp-bar__sep{ width:1px; height:24px; background:rgba(13,27,54,0.14); flex:none; }
+.tlp-bar__where{
+  font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent-ink); background:var(--accent-soft);
+  border:1px solid rgba(146,90,8,0.16);
+  padding:5px 12px; border-radius:999px; white-space:nowrap;
+}
+.tlp-bar__out{
+  font-family:'Nunito', sans-serif; font-weight:800; font-size:14px;
+  min-height:36px; padding:6px 16px; border-radius:999px; cursor:pointer;
+  color:var(--ink-soft); background:transparent; border:1px solid rgba(13,27,54,0.18);
+}
+.tlp-bar__out:hover{ background:var(--accent-soft); color:var(--accent-ink); }
+.tlp-bar__short{ display:none; }
+/* Three widths of the same bar. Between roughly 430 and 480 the wordmark and
+   the full label together were wider than the screen, so the label shortens
+   first and the wordmark goes next -- the round mark never does. */
+@media (max-width:700px){
+  .tlp-bar__long{ display:none; }
+  .tlp-bar__short{ display:inline; }
+}
+@media (max-width:560px){
+  .tlp-bar{ height:58px; }
+}
+/* "LightSpace" is half the width the old wordmark was, so it now survives
+   down to the narrowest phone; below that the round mark carries alone. */
+@media (max-width:380px){
+  .tlp-bar__name, .tlp-bar__sep{ display:none; }
+}
+
+/* Said once the attempt has reached the profile, or explains why it has not. */
+.saved-note{
+  margin:18px 0 0; padding:10px 14px; border-radius:11px;
+  background:var(--accent-soft); color:var(--accent-ink);
+  font-size:14px; font-weight:700; text-align:center;
+}
+.saved-note[hidden]{ display:none; }
+.saved-note a{ color:var(--accent-ink); }
+.result-back{
+  display:inline-flex; align-items:center; justify-content:center;
+  margin-top:16px; padding:11px 22px; border-radius:11px;
+  font-family:'Fredoka', sans-serif; font-weight:600; font-size:15.5px;
+  background:var(--accent); color:#2D1F0E; text-decoration:none;
+  position:relative;
+}
+
+/* Shown instead of the sheet when the platform cannot be reached. */
+.gate{
+  max-width:520px; margin:80px auto; padding:22px 24px;
+  background:var(--paper-raised); border:1px solid var(--grid);
+  border-radius:16px; text-align:center; color:var(--ink-soft);
+  font-size:15px; line-height:1.6;
+}
+.gate[hidden]{ display:none; }
+
+.wrap{
+  max-width:760px;
+  margin:0 auto;
+  padding:32px 20px 140px;
+}
+
+header.hw{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:28px;
+}
+.eyebrow{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--pencil);
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+h1{
+  font-family:'Fredoka', ui-sans-serif, sans-serif;
+  font-weight:700;
+  font-size:clamp(28px,5vw,40px);
+  line-height:1.08;
+  margin:0;
+  text-wrap:balance;
+}
+h1 em{
+  font-style:normal;
+  color:var(--accent-ink);
+}
+.subhead{
+  color:var(--ink-soft);
+  font-size:15.5px;
+  max-width:60ch;
+  line-height:1.5;
+}
+
+.progress-row{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-top:6px;
+}
+.progress-track{
+  flex:1;
+  height:10px;
+  border-radius:999px;
+  background:var(--pencil-soft);
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg, var(--pencil), var(--accent));
+  transition:width .35s ease;
+}
+.progress-label{
+  font-family:'JetBrains Mono', monospace;
+  font-size:13px;
+  font-weight:700;
+  color:var(--ink-soft);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+.questions{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.qcard{
+  background:var(--paper-raised);
+  border:1px solid var(--grid);
+  border-radius:16px;
+  padding:20px 22px 18px;
+  box-shadow:0 1px 0 hsl(var(--shadow) / 0.04);
+  transition:box-shadow .2s ease, border-color .2s ease;
+}
+.qcard.correct{ border-color:var(--success); box-shadow:0 0 0 3px var(--success-soft); }
+.qcard.wrong{ border-color:var(--error); box-shadow:0 0 0 3px var(--error-soft); }
+
+.qtop{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:12px;
+}
+.qnum{
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:14px;
+  color:var(--pencil);
+  background:var(--pencil-soft);
+  border-radius:999px;
+  width:26px;height:26px;
+  display:flex;align-items:center;justify-content:center;
+  flex:none;
+}
+.qtag{
+  font-family:'JetBrains Mono', monospace;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.qexpr{
+  font-family:'JetBrains Mono', monospace;
+  font-weight:700;
+  font-size:clamp(19px,3.4vw,23px);
+  font-variant-numeric:tabular-nums;
+  line-height:1.55;
+  /* Част от условията са на два реда — текст, после самият израз.
+     pre-line пази прекъсването и събира излишните интервали. */
+  white-space:pre-line;
+  margin:2px 0 16px;
+  color:var(--ink);
+}
+.qexpr .op{ color:var(--accent-ink); padding:0 2px;}
+
+.choices{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+@media (max-width:420px){ .choices{grid-template-columns:1fr;} }
+
+.choice{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:11px;
+  border:1.5px solid var(--grid);
+  background:transparent;
+  color:var(--ink);
+  font-family:'Nunito';
+  font-weight:700;
+  font-size:15px;
+  cursor:pointer;
+  text-align:left;
+  transition:border-color .15s ease, background .15s ease, transform .1s ease;
+}
+.choice:hover{ border-color:var(--pencil); background:var(--pencil-soft); }
+.choice:active{ transform:scale(.98); }
+.choice .lab{
+  font-family:'JetBrains Mono', monospace;
+  font-weight:700;
+  font-size:13px;
+  color:var(--pencil);
+  background:var(--pencil-soft);
+  border-radius:7px;
+  width:22px;height:22px;
+  flex:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.choice.selected{ border-color:var(--pencil); background:var(--pencil-soft); }
+.choice.selected .lab{ background:var(--pencil); color:var(--paper-raised); }
+
+.qcard.graded .choice{ cursor:default; pointer-events:none; }
+.qcard.graded .choice.is-correct{ border-color:var(--success); background:var(--success-soft); }
+.qcard.graded .choice.is-correct .lab{ background:var(--success); color:#fff; }
+.qcard.graded .choice.is-wrong-pick{ border-color:var(--error); background:var(--error-soft); }
+.qcard.graded .choice.is-wrong-pick .lab{ background:var(--error); color:#fff; }
+
+.verdict{
+  margin-top:10px;
+  font-size:13.5px;
+  font-weight:700;
+  display:none;
+  align-items:center;
+  gap:6px;
+}
+.qcard.graded .verdict{ display:flex; }
+.verdict.ok{ color:var(--success); }
+.verdict.no{ color:var(--error); }
+
+/* Последните две задачи се пишат, не се избират. Полето е нарочно
+   по-голямо от ред текст: на телефон в него се цели с пръст. Задача 9
+   иска израз, затова полето ѝ е по-широко и не е центрирано. */
+.fields{ display:grid; gap:10px; }
+.field{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.field label{
+  font-family:'JetBrains Mono', monospace; font-size:15px; font-weight:700;
+  color:var(--pencil); flex:none;
+}
+.field input{
+  flex:1 1 160px; min-height:48px; font:inherit;
+  font-family:'JetBrains Mono', monospace; font-weight:700; font-size:17px;
+  color:var(--ink); padding:12px 16px; text-align:center;
+  border:2px solid var(--grid); border-radius:12px; background:var(--paper-raised);
+  transition:border-color .15s ease, background .15s ease;
+}
+.field input::placeholder{ font-weight:500; color:var(--ink-soft); opacity:.7; }
+.field input:hover{ border-color:var(--pencil); }
+.field input:focus{
+  outline:3px solid rgba(27,46,82,0.16); outline-offset:1px;
+  border-color:var(--pencil); background:#fff;
+}
+.qcard.graded .field input{ pointer-events:none; }
+.qcard.graded.correct .field input{ border-color:var(--success); background:var(--success-soft); }
+.qcard.graded.wrong .field input{ border-color:var(--error); background:var(--error-soft); }
+.field input.expr{ text-align:left; font-size:16px; }
+.hint{ font-size:12.5px; color:var(--ink-soft); margin:8px 0 0; }
+
+/* Дробите се четат по-лесно изправени, отколкото като 3/7, затова в
+   условията стоят на два етажа. В полето за отговор се пишат с наклонена
+   черта — там дробта е текст, не картина. */
+.frac{
+  display:inline-flex; flex-direction:column; vertical-align:middle;
+  text-align:center; font-size:.82em; line-height:1.05;
+  margin:0 .14em; position:relative; top:.06em;
+}
+.frac .num{ display:block; padding:0 .3em 2px; border-bottom:1.8px solid currentColor; }
+.frac .den{ display:block; padding:2px .3em 0; }
+.mixed{ white-space:nowrap; }
+
+/* Условието на всяка задача стои веднъж, над въпросите към нея. */
+.part{
+  margin:34px 0 -2px; padding:16px 20px;
+  background:var(--pencil-soft); border-radius:14px;
+}
+.questions > .part:first-child{ margin-top:0; }
+.part b{
+  display:block;
+  font-family:'Fredoka', ui-sans-serif, sans-serif;
+  font-weight:700; font-size:clamp(17px,3vw,20px);
+  color:var(--pencil); margin-bottom:6px;
+}
+/* Само прекият span е текстът на условието. Без > тук правилото хваща и
+   двата span-а вътре в дробта и я разстила по цялата ширина. */
+.part > span{
+  display:block; font-family:'Nunito', sans-serif; font-weight:600;
+  font-size:14.5px; line-height:1.65; color:var(--ink);
+  white-space:pre-line;
+}
+
+/* <, > и = се побират на един ред и стоят по-добре в три колони. */
+.choices.three{ grid-template-columns:repeat(3,1fr); }
+.choices.three .choice{ justify-content:center; font-size:20px; }
+
+/* Обяснението се появява само след "Провери" — преди това то би бил
+   отговорът. Изчисленията в него са на редове, както се пишат на дъска. */
+.explain{
+  display:none;
+  margin-top:10px; padding:10px 13px;
+  background:var(--pencil-soft); border-radius:10px;
+  font-family:'JetBrains Mono', monospace;
+  font-size:13.5px; font-weight:500; line-height:1.65;
+  color:var(--pencil); white-space:pre-line;
+}
+.qcard.graded .explain.has{ display:block; }
+
+.dock{
+  position:fixed;
+  left:0; right:0; bottom:0;
+  display:flex;
+  justify-content:center;
+  padding:16px 20px calc(16px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, var(--paper) 55%, transparent);
+  pointer-events:none;
+}
+.dock-inner{
+  pointer-events:auto;
+  width:100%;
+  max-width:760px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:var(--paper-raised);
+  border:1px solid var(--grid);
+  border-radius:16px;
+  padding:12px 16px;
+  box-shadow:0 8px 30px hsl(var(--shadow) / 0.18);
+}
+.dock-score{
+  font-family:'JetBrains Mono', monospace;
+  font-weight:700;
+  font-size:14px;
+  color:var(--ink-soft);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.dock-score b{ color:var(--ink); font-size:16px; }
+.dock button{
+  font-family:'Fredoka';
+  font-weight:600;
+  font-size:15.5px;
+  border:none;
+  border-radius:11px;
+  padding:11px 20px;
+  cursor:pointer;
+  color:#2D1F0E;
+  background:var(--accent);
+  transition:transform .1s ease, opacity .15s ease;
+}
+.dock button:hover{ opacity:.92; }
+.dock button:active{ transform:scale(.97); }
+.dock button.secondary{
+  background:transparent;
+  color:var(--ink-soft);
+  border:1.5px solid var(--grid);
+}
+.dock button:disabled{ opacity:.5; cursor:not-allowed; }
+.dock-fill{ flex:1; }
+
+/* Под 420px "Провери" — най-важният бутон на страницата — излизаше извън
+   картата и се отрязваше. Докът се стяга, вместо да се пренарежда: три
+   неща на един ред, само по-плътно. */
+@media (max-width:420px){
+  .dock{ padding-left:12px; padding-right:12px; }
+  .dock-inner{ gap:8px; padding:10px 12px; }
+  .dock-score{ font-size:12.5px; }
+  .dock button{ padding:11px 12px; font-size:14.5px; }
+}
+
+
+.result-panel{
+  display:none;
+  margin-top:22px;
+  border-radius:18px;
+  padding:26px 24px;
+  background:var(--paper-raised);
+  border:1px solid var(--grid);
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.result-panel.show{ display:block; }
+#confetti{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  pointer-events:none;
+}
+.result-title{
+  font-family:'Fredoka';
+  font-weight:700;
+  font-size:22px;
+  margin:0 0 4px;
+  position:relative;
+}
+.result-sub{
+  color:var(--ink-soft);
+  font-size:14.5px;
+  margin-bottom:18px;
+  position:relative;
+}
+canvas.gauge{ position:relative; }
+
+
+/* The one legal line these self-contained sheets carry instead of the
+   site's footer. */
+.page-legal{
+  margin:2.25rem auto 1.5rem;
+  padding:0 1rem;
+  text-align:center;
+  font-size:12px;
+  color:var(--ink-soft);
+}
+
+/*  Пробната матура добавя към листа три неща: лента с времето, която
+    стои отгоре, табличката за кратките отговори и полетата за втория
+    модул. Всичко друго е както при домашните.  */
+.mod-bar { position: sticky; top: 0; z-index: 30; display: flex;
+  align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; margin: 0 0 18px;
+  background: var(--card, #fff); border: 1px solid var(--line, #d9d9e3);
+  border-radius: 14px; box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.mod-bar__ime { font-weight: 700; }
+.mod-bar__time { font-variant-numeric: tabular-nums; font-size: 1.22rem;
+  font-weight: 700; padding: 4px 12px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #3b5bdb) 12%, transparent); }
+.mod-bar__time.malko { background: #fde8e8; color: #a61b1b; }
+.mod-bar__time.svurshi { background: #eee; color: #666; }
+.zakluchen { opacity: .55; pointer-events: none; }
+.start-kart { border: 1px solid var(--line, #d9d9e3); border-radius: 16px;
+  padding: 20px 22px; margin: 0 0 20px; background: var(--card, #fff); }
+.start-kart h2 { margin: 0 0 8px; font-size: 1.12rem; }
+.start-kart ul { margin: 8px 0 14px; padding-left: 20px; }
+.start-kart li { margin: 4px 0; }
+.godina-etiket { font-size: .76rem; color: var(--muted, #6b6b76);
+  white-space: nowrap; margin-left: 6px; }
+table.tabl { width: 100%; border-collapse: collapse; margin: 10px 0 0; }
+table.tabl th, table.tabl td { border: 1px solid var(--line, #d9d9e3);
+  padding: 8px 10px; text-align: left; }
+table.tabl th { background: color-mix(in srgb, var(--ink, #1a1a1f) 5%, transparent);
+  font-size: .86rem; }
+table.tabl td.nom { width: 68px; font-weight: 700; text-align: center; }
+table.tabl input { width: 100%; border: 0; background: transparent;
+  font: inherit; color: inherit; padding: 4px 2px; }
+table.tabl input:focus { outline: 2px solid var(--accent, #3b5bdb);
+  outline-offset: 2px; border-radius: 6px; }
+.m2-podt { margin: 10px 0 0; }
+.m2-podt label { display: block; margin: 0 0 4px; font-weight: 600; }
+.m2-podt textarea { width: 100%; min-height: 76px; resize: vertical;
+  border: 1px solid var(--line, #d9d9e3); border-radius: 10px;
+  padding: 8px 10px; font: inherit; color: inherit;
+  background: var(--card, #fff); }
+.m2-podt textarea:focus { outline: 2px solid var(--accent, #3b5bdb);
+  outline-offset: 1px; }
+.m2-hint { font-size: .84rem; color: var(--muted, #6b6b76); margin: 2px 0 0; }
+.fr { display: inline-block; vertical-align: middle; text-align: center;
+  margin: 0 .18em; line-height: 1.15; font-size: .94em; }
+.fr .t { display: block; border-bottom: 1px solid currentColor;
+  padding: 0 .32em; }
+.fr .b { display: block; padding: 0 .32em; }
+.vyarno-red { background: color-mix(in srgb, #2f9e44 14%, transparent); }
+.greshno-red { background: color-mix(in srgb, #e03131 12%, transparent); }
+.klyuch-red { font-size: .86rem; color: var(--muted, #6b6b76); }
+/*  Копчетата изглеждат като на домашните — същият стил като в дока.  */
+.check-btn { font-family: 'Fredoka'; font-weight: 600; font-size: 15.5px;
+  border: none; border-radius: 11px; padding: 11px 20px; cursor: pointer;
+  color: #2D1F0E; background: var(--accent);
+  transition: transform .1s ease, opacity .15s ease; }
+.check-btn:hover { opacity: .92; }
+.check-btn:active { transform: scale(.97); }
+.check-btn:disabled { opacity: .5; cursor: default; transform: none; }
+</style>
+<header class="tlp-bar">
+  <div class="tlp-bar__left">
+    <a href="index.html" class="tlp-bar__logo">
+      <img src="theLightAcademyLogo.png" alt="" />
+      <span class="tlp-bar__name">LightSpace</span>
+    </a>
+    <span class="tlp-bar__sep" aria-hidden="true"></span>
+    <span class="tlp-bar__where">
+      <span class="tlp-bar__long">Пробна матура · 7. клас</span>
+      <span class="tlp-bar__short">Матура</span>
+    </span>
+  </div>
+  <button type="button" class="tlp-bar__out" id="signOutBtn">Изход</button>
+</header>
+
+
+<p class="gate" id="gate" hidden></p>
+
+<div class="wrap" id="sheet" hidden>
+  <header class="hw">
+    <div class="eyebrow"><span class="dot"></span>Пробна матура · 7. клас</div>
+    <h1>Пробна матура — <em>материалът до края на първия срок</em></h1>
+    <div class="subhead">Двайсет и четири задачи в два модула по 90 минути,
+      всичките взети от официалните тестове на НВО за 2020–2026 г. До всяка
+      задача пише от коя година е. Първият модул се проверява веднага,
+      вторият го проверява учителят.</div>
+  </header>
+
+  <div class="start-kart" id="startKart">
+    <h2>Преди да започнеш</h2>
+    <ul>
+      <li><b>Първи модул — 90 минути.</b> Задачи 1–18 с избираем отговор и
+        табличка за задачи 19–21.</li>
+      <li><b>Втори модул — 90 минути.</b> Задачи 22–24: описваш решението
+        с думи и цифри.</li>
+      <li>Времето тръгва, щом натиснеш копчето, и върви дори да затвориш
+        страницата. Като свърши, модулът се предава сам.</li>
+      <li>Вторият модул се отваря чак след като предадеш първия.</li>
+    </ul>
+    <button type="button" class="check-btn" id="startM1">Започни първия
+      модул</button>
+  </div>
+
+  <section id="modul1" hidden>
+    <div class="mod-bar">
+      <span class="mod-bar__ime">Първи модул · задачи 1–21</span>
+      <span class="mod-bar__time" id="chasovnik1">90:00</span>
+    </div>
+    <div class="questions" id="vuprosi1"></div>
+    <h2 class="podnaslov" style="margin-top:22px">Задачи с кратък свободен
+      отговор</h2>
+    <p class="m2-hint">Запиши отговорите в табличката — само число или
+      кратък отговор, без решението.</p>
+    <div id="svobodni1"></div>
+    <button type="button" class="check-btn" id="predaiM1" style="margin-top:18px">
+      Предай първия модул</button>
+  </section>
+
+  <section id="modul2" hidden style="margin-top:26px">
+    <div class="mod-bar">
+      <span class="mod-bar__ime">Втори модул · задачи 22–24</span>
+      <span class="mod-bar__time" id="chasovnik2">90:00</span>
+    </div>
+    <div id="vuprosi2"></div>
+    <button type="button" class="check-btn" id="predaiM2" style="margin-top:18px">
+      Предай втория модул</button>
+  </section>
+
+  <div class="result-panel" id="resultPanel" hidden>
+    <h2 id="rezZaglavie">Готово</h2>
+    <p id="rezTekst"></p>
+    <div id="rezKlyuch"></div>
+    <p class="save-note" id="saveNote" hidden></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/supabase-config.js"></script>
+<script src="assets/auth.js"></script>
+<script>
+const SLUG = "pm7-srok1";
+const MINUTI = 90;
+const MC = [{"n": 1, "godina": 2026, "tam": 1, "uslovie": "Стойността на израза &nbsp;<span class=\"fr\"><span class=\"t\">1</span><span class=\"b\">5</span></span> &minus; <span class=\"fr\"><span class=\"t\">1</span><span class=\"b\">5</span></span>&middot;10&nbsp; е:", "opts": ["0", "&minus;1,8", "&minus;2,2", "&minus;4,8"], "veren": 1, "tochki": 2, "tema": "Рационални числа"}, {"n": 2, "godina": 2021, "tam": 1, "uslovie": "Стойността на израза &nbsp;2021 &minus; 2020&middot;(&minus;0,1)&nbsp; е:", "opts": ["&minus;0,1", "1", "2223", "2219"], "veren": 2, "tochki": 2, "tema": "Рационални числа"}, {"n": 3, "godina": 2020, "tam": 2, "uslovie": "Числото &nbsp;5,08&nbsp; е равно на числото:", "opts": ["5<span class=\"fr\"><span class=\"t\">4</span><span class=\"b\">5</span></span>", "5<span class=\"fr\"><span class=\"t\">2</span><span class=\"b\">25</span></span>", "5<span class=\"fr\"><span class=\"t\">1</span><span class=\"b\">125</span></span>", "<span class=\"fr\"><span class=\"t\">508</span><span class=\"b\">1000</span></span>"], "veren": 1, "tochki": 2, "tema": "Десетични дроби"}, {"n": 4, "godina": 2021, "tam": 3, "uslovie": "Стойността на израза &nbsp;M = &minus;4&middot;|3&minus;8| &minus; 2&middot;|5&minus;4|&nbsp; е:", "opts": ["22", "18", "&minus;18", "&minus;22"], "veren": 3, "tochki": 3, "tema": "Абсолютна стойност"}, {"n": 5, "godina": 2025, "tam": 2, "uslovie": "Стойността на израза &nbsp;x<sup>3</sup>&middot;(<span class=\"fr\"><span class=\"t\">x<sup>3</sup></span><span class=\"b\">x<sup>2</sup></span></span>)<sup>&minus;6</sup>&nbsp; при &nbsp;x = &minus;3&nbsp; е:", "opts": ["&minus;9", "&minus;<span class=\"fr\"><span class=\"t\">1</span><span class=\"b\">27</span></span>", "<span class=\"fr\"><span class=\"t\">1</span><span class=\"b\">27</span></span>", "9"], "veren": 1, "tochki": 2, "tema": "Степени"}, {"n": 6, "godina": 2026, "tam": 5, "uslovie": "Стойността на израза &nbsp;<span class=\"fr\"><span class=\"t\">2<sup>6</sup> &minus; 2<sup>5</sup></span><span class=\"b\">2<sup>6</sup> + 2<sup>5</sup></span></span>&nbsp; е равна на:", "opts": ["0", "<span class=\"fr\"><span class=\"t\">1</span><span class=\"b\">4</span></span>", "<span class=\"fr\"><span class=\"t\">1</span><span class=\"b\">3</span></span>", "1"], "veren": 2, "tochki": 2, "tema": "Степени"}, {"n": 7, "godina": 2024, "tam": 3, "uslovie": "Изразът &nbsp;(2 &minus; 3x)<sup>2</sup>&nbsp; е тъждествено равен на израза:", "opts": ["4 &minus; 12x &minus; 9x<sup>2</sup>", "4 &minus; 12x + 9x<sup>2</sup>", "4 + 12x + 9x<sup>2</sup>", "4 + 12x &minus; 9x<sup>2</sup>"], "veren": 1, "tochki": 2, "tema": "Квадрат на разлика"}, {"n": 8, "godina": 2024, "tam": 7, "uslovie": "Стойността на израза &nbsp;1012<sup>2</sup> &minus; 2000&middot;1012 + 1000<sup>2</sup>&nbsp; е:", "opts": ["0", "12", "12<sup>2</sup>", "2012<sup>2</sup>"], "veren": 2, "tochki": 3, "tema": "Формулите в сметка"}, {"n": 9, "godina": 2021, "tam": 2, "uslovie": "Стойността на израза &nbsp;a<sup>2</sup> &minus; b<sup>2</sup>&nbsp; при &nbsp;a = 10,5&nbsp; и &nbsp;b = 9,5&nbsp; е:", "opts": ["18,5", "19", "19,5", "20"], "veren": 3, "tochki": 2, "tema": "Разлика на квадрати"}, {"n": 10, "godina": 2023, "tam": 3, "uslovie": "Стойността на израза &nbsp;0,99<sup>2</sup> &minus; 0,01<sup>2</sup>&nbsp; е:", "opts": ["1", "0,98", "0,98<sup>2</sup>", "0,1"], "veren": 1, "tochki": 3, "tema": "Разлика на квадрати"}, {"n": 11, "godina": 2020, "tam": 3, "uslovie": "Изразът &nbsp;(3&minus;x)<sup>2</sup> &minus; x(x&minus;3) + 9&nbsp; е тъждествено равен на израза:", "opts": ["&minus;2x<sup>2</sup> &minus; 9x + 18", "&minus;2x<sup>2</sup> &minus; 3x + 18", "&minus;3x", "&minus;3x + 18"], "veren": 3, "tochki": 3, "tema": "Тъждествени преобразувания"}, {"n": 12, "godina": 2022, "tam": 3, "uslovie": "Изразът &nbsp;a<sup>2</sup> &minus; 2ab + 3a &minus; 6b&nbsp; е тъждествено равен на израза:", "opts": ["(a + 2b)(a &minus; 3)", "(a &minus; 2b)(a &minus; 3)", "(a &minus; 2b)(a + 3)", "(a + 2b)(a + 3)"], "veren": 2, "tochki": 3, "tema": "Разлагане чрез групиране"}, {"n": 13, "godina": 2023, "tam": 8, "uslovie": "Изразът &nbsp;x<sup>2</sup> &minus; 6x &minus; xy + 6y&nbsp; е тъждествено равен на израза:", "opts": ["(x &minus; y)(x &minus; 6)", "(x + y)(x &minus; 6)", "(x &minus; y)(x + 6)", "(x + y)(x + 6)"], "veren": 0, "tochki": 3, "tema": "Разлагане чрез групиране"}, {"n": 14, "godina": 2025, "tam": 6, "uslovie": "Множителят, който <b>НЕ</b> участва в представянето на многочлена &nbsp;x<sup>4</sup> + x<sup>3</sup> &minus; 4x<sup>2</sup> &minus; 4x&nbsp; като произведение на множители, е:", "opts": ["x + 2", "x + 1", "x &minus; 1", "x &minus; 2"], "veren": 2, "tochki": 3, "tema": "Разлагане на множители"}, {"n": 15, "godina": 2024, "tam": 4, "uslovie": "Коренът на уравнението &nbsp;2 &minus; (x &minus; 3) = &minus;3x &minus; 5&nbsp; е:", "opts": ["3", "1", "&minus;2", "&minus;5"], "veren": 3, "tochki": 3, "tema": "Уравнение със скоби"}, {"n": 16, "godina": 2021, "tam": 4, "uslovie": "Коренът на уравнението &nbsp;x &minus; <span class=\"fr\"><span class=\"t\">3</span><span class=\"b\">4</span></span> = <span class=\"fr\"><span class=\"t\">9</span><span class=\"b\">4</span></span>&nbsp; е:", "opts": ["<span class=\"fr\"><span class=\"t\">3</span><span class=\"b\">2</span></span>", "3", "8", "12"], "veren": 1, "tochki": 2, "tema": "Уравнение с дроби"}, {"n": 17, "godina": 2026, "tam": 3, "uslovie": "Корените на уравнението &nbsp;|x &minus; 5| &minus; 8 = &minus;1&nbsp; са:", "opts": ["12 и &minus;2", "&minus;12 и 2", "14 и &minus;4", "уравнението няма решение"], "veren": 0, "tochki": 2, "tema": "Модулно уравнение"}, {"n": 18, "godina": 2023, "tam": 7, "uslovie": "Един велосипедист се движи със скорост 20 m/s, а друг велосипедист изминава 1296 m за 1 минута. С колко метра в секунда вторият велосипедист е по-бърз от първия?", "opts": ["0,6 m/s", "1,6 m/s", "20,6 m/s", "21,6 m/s"], "veren": 1, "tochki": 3, "tema": "Движение"}];
+const SVOBODNI = [{"n": 19, "godina": 2026, "tam": 16, "uslovie": "Намерете числената стойност на израза &nbsp;(x+1)<sup>2</sup> &minus; x(x+1)&nbsp; за &nbsp;x = 2025.", "podtochki": [], "tema": "Тъждествени преобразувания", "tablica": false}, {"n": 20, "godina": 2026, "tam": 18, "uslovie": "На прожекция в киносалон зрителите заели 80% от местата, а 18 места останали свободни. Колко са всичките места в киносалона?", "podtochki": [], "tema": "Проценти", "tablica": false}, {"n": 21, "godina": 2021, "tam": 19, "uslovie": "Три туристически агенции „Атлас“, „Блян“ и „Мечта“ разполагат общо с 240 пакета за екскурзии в чужбина и продали 75%, като всяка от агенциите е продала различен брой от тях. Данните за всички продадени пакети в проценти са представени в таблицата:", "podtochki": ["Колко процента от всички продадени пакети е продала агенция „Атлас“?", "Колко броя туристически пакети са продали общо трите агенции?", "Колко броя туристически пакети поотделно е продала всяка от агенциите?", "Ако средната цена на един туристически пакет е 1200 лева, каква сума са получили общо агенциите от продажбата на пакетите?"], "tema": "Проценти", "tablica": true}];
+const REDOVE = [{"etiket": "19", "vupros": "", "otgovor": ["2026"], "pokazvan": "2026", "tochki": 4}, {"etiket": "20", "vupros": "", "otgovor": ["90"], "pokazvan": "90 места", "tochki": 4}, {"etiket": "21А", "vupros": "Колко процента от всички продадени пакети е продала агенция „Атлас“?", "otgovor": ["20"], "pokazvan": "20%", "tochki": 1.75}, {"etiket": "21Б", "vupros": "Колко броя туристически пакети са продали общо трите агенции?", "otgovor": ["180"], "pokazvan": "180 пакета", "tochki": 1.75}, {"etiket": "21В", "vupros": "Колко броя туристически пакети поотделно е продала всяка от агенциите?", "otgovor": ["36", "54", "90"], "pokazvan": "„Атлас“ 36, „Блян“ 54, „Мечта“ 90", "tochki": 1.75}, {"etiket": "21Г", "vupros": "Ако средната цена на един туристически пакет е 1200 лева, каква сума са получили общо агенциите от продажбата на пакетите?", "otgovor": ["216000"], "pokazvan": "216 000 лв.", "tochki": 1.75}];
+const MODUL2 = [{"n": 22, "godina": 2025, "tam": 21, "uslovie": "Даден е многочленът &nbsp;M = x<sup>4</sup> + 2x<sup>3</sup> &minus; 2x &minus; 1.", "tema": "Разлагане на множители", "tochki": 6, "podtochki": [{"bukva": "А", "vupros": "Представете многочлена M като произведение на множители от първа степен.", "otgovor": "(x&minus;1)(x+1)(x+1)(x+1)", "tochki": 3.0}, {"bukva": "Б", "vupros": "Намерете всички стойности на x, за които многочленът M приема стойност 0.", "otgovor": "1 и &minus;1", "tochki": 3.0}]}, {"n": 23, "godina": 2022, "tam": 21, "uslovie": "Град B е между градовете A и C, а разстоянието между градовете A и B е 45 km. В 9 часа̀ от град B към град C тръгва камион със скорост 60 km/h, а в 10 часа̀ и 45 минути от град A към C тръгва лека кола със скорост 85 km/h, която настига камиона на 34 km преди град C.", "tema": "Движение", "tochki": 12, "podtochki": [{"bukva": "А", "vupros": "в колко часа̀ колата е настигнала камиона;", "otgovor": "16 ч. 45 мин.", "tochki": 3.0}, {"bukva": "Б", "vupros": "в колко часа̀ леката кола е пристигнала в град C;", "otgovor": "17 ч. 9 мин.", "tochki": 3.0}, {"bukva": "В", "vupros": "колко километра е разстоянието от град A до град C;", "otgovor": "544 km", "tochki": 3.0}, {"bukva": "Г", "vupros": "колко литра гориво е изразходвала леката кола за пътуването от град A до град C, ако разходът ѝ за 100 km е 6 литра.", "otgovor": "32,64 L", "tochki": 3.0}]}, {"n": 24, "godina": 2020, "tam": 22, "uslovie": "В четвъртък в резервоара на автомобила на Иван имало два пъти повече гориво, отколкото в резервоара на автомобила на брат му Стоян. В петък Стоян долял 15 L гориво в автомобила си, а Иван изразходвал 10 L от горивото в автомобила си. В събота всеки от тях тръгнал на път със своя автомобил и всеки от тях е изразходвал цялото налично гориво. Оказало се, че Стоян изминал с автомобила си 150 km по-дълго разстояние, отколкото брат му Иван. Автомобилът на Иван изразходва 12 L на 100 km, а този на Стоян &minus; 8 L на 100 km. Нека x е количеството гориво в четвъртък в резервоара на автомобила на Стоян.", "tema": "Съставяне на уравнение", "tochki": 12, "podtochki": [{"bukva": "А", "vupros": "Изразете чрез x какво разстояние е изминал в събота Стоян с автомобила си.", "otgovor": "25(x+15)2 km", "tochki": 3.0}, {"bukva": "Б", "vupros": "Изразете чрез x какво разстояние е изминал в събота Иван с автомобила си.", "otgovor": "25(2x&minus;10)3 km", "tochki": 3.0}, {"bukva": "В", "vupros": "Намерете количеството гориво в четвъртък в резервоара на автомобила на Иван.", "otgovor": "58 L", "tochki": 3.0}, {"bukva": "Г", "vupros": "Намерете колко километра е изминал в събота Стоян с автомобила си.", "otgovor": "550 km", "tochki": 3.0}]}];
+const M1_TOCHKI = 60, M2_TOCHKI = 30;
+const BUKVI = ['А', 'Б', 'В', 'Г'];
+const TABLICA_AGENCII = "<table class=\"tabl\" style=\"margin-bottom:6px\"><tr><th>Туристическа агенция</th><th>„Атлас“</th><th>„Блян“</th><th>„Мечта“</th></tr><tr><td>% от продадените пакети</td><td>…..%</td><td>30%</td><td>50%</td></tr></table>";
+
+const izbrano = {};          /* номер на задача → индекс на избрания отговор */
+let predaden1 = false, predaden2 = false;
+
+/* ------------------------------------------------------------------ *
+ *  Времето
+ *  Началото се пази в браузъра, за да не се подновява при презареждане:
+ *  иначе модулът щеше да се кара отначало всеки път.
+ * ------------------------------------------------------------------ */
+function kluch(modul){ return 'pm7-' + modul + '-nachalo'; }
+
+function trugni(modul){
+  if(!localStorage.getItem(kluch(modul))){
+    localStorage.setItem(kluch(modul), String(Date.now()));
+  }
+}
+
+function ostavashti(modul){
+  const n = Number(localStorage.getItem(kluch(modul)) || 0);
+  if(!n) return MINUTI * 60;
+  return Math.max(0, MINUTI * 60 - Math.floor((Date.now() - n) / 1000));
+}
+
+function pishiVreme(modul){
+  const el = document.getElementById('chasovnik' + modul);
+  const s = ostavashti(modul);
+  const m = Math.floor(s / 60), sek = s % 60;
+  el.textContent = String(m).padStart(2, '0') + ':' + String(sek).padStart(2, '0');
+  el.classList.toggle('malko', s > 0 && s <= 300);
+  el.classList.toggle('svurshi', s === 0);
+  return s;
+}
+
+function karajVreme(modul, kogatoSvurshi){
+  const tik = () => {
+    if(ostavashti(modul) === 0){ pishiVreme(modul); kogatoSvurshi(); return; }
+    pishiVreme(modul);
+    setTimeout(tik, 1000);
+  };
+  tik();
+}
+
+/* ------------------------------------------------------------------ *
+ *  Рисуване
+ * ------------------------------------------------------------------ */
+function etiket(z){
+  return '<span class="godina-etiket">[НВО ' + z.godina + ', зад. ' +
+         z.tam + ']</span>';
+}
+
+function risuvaiMC(){
+  document.getElementById('vuprosi1').innerHTML = MC.map(z => {
+    const izbori = z.opts.map((o, i) =>
+      '<button type="button" class="choice" data-q="' + z.n + '" data-c="' + i +
+      '"><span class="choice-letter">' + BUKVI[i] + '</span>' +
+      '<span class="choice-text">' + o + '</span></button>').join('');
+    return '<article class="q" id="q' + z.n + '"><div class="q-head">' +
+      '<span class="qnum">' + z.n + '</span>' +
+      '<div class="q-text">' + z.uslovie + etiket(z) + '</div></div>' +
+      '<div class="choices">' + izbori + '</div></article>';
+  }).join('');
+  document.querySelectorAll('.choice').forEach(b => {
+    b.addEventListener('click', () => {
+      if(predaden1) return;
+      const q = Number(b.dataset.q), c = Number(b.dataset.c);
+      izbrano[q] = c;
+      document.querySelectorAll('.choice[data-q="' + q + '"]')
+        .forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected');
+    });
+  });
+}
+
+function risuvaiSvobodni(){
+  const parcheta = SVOBODNI.map(z => {
+    const moi = REDOVE.filter(r => r.etiket.replace(/[^0-9]/g, '') ===
+                                   String(z.n));
+    const redove = moi.map(r =>
+      '<tr><td class="nom">' + r.etiket + '</td>' +
+      (r.vupros ? '<td>' + r.vupros + '</td>' : '') +
+      '<td><input type="text" data-red="' + r.etiket +
+      '" autocomplete="off" placeholder="отговор"></td></tr>').join('');
+    const shapka = moi[0] && moi[0].vupros
+      ? '<tr><th>№</th><th>Въпрос</th><th>Твоят отговор</th></tr>'
+      : '<tr><th>№</th><th>Твоят отговор</th></tr>';
+    return '<article class="q"><div class="q-head">' +
+      '<span class="qnum">' + z.n + '</span><div class="q-text">' +
+      z.uslovie + etiket(z) + (z.tablica ? TABLICA_AGENCII : '') +
+      '</div></div><table class="tabl">' + shapka + redove +
+      '</table></article>';
+  });
+  document.getElementById('svobodni1').innerHTML = parcheta.join('');
+}
+
+function risuvaiModul2(){
+  document.getElementById('vuprosi2').innerHTML = MODUL2.map(z => {
+    const podt = z.podtochki.map(p =>
+      '<div class="m2-podt"><label for="m2-' + z.n + p.bukva + '">' +
+      p.bukva + ')&nbsp; ' + p.vupros + '</label>' +
+      '<textarea id="m2-' + z.n + p.bukva + '" data-z="' + z.n +
+      '" data-b="' + p.bukva + '" placeholder="Опиши решението с думи и ' +
+      'цифри"></textarea></div>').join('');
+    return '<article class="q"><div class="q-head">' +
+      '<span class="qnum">' + z.n + '</span><div class="q-text">' +
+      z.uslovie + etiket(z) + '</div></div>' + podt + '</article>';
+  }).join('');
+}
+
+/* ------------------------------------------------------------------ *
+ *  Четене на написаното
+ *  Приема „90“, „90 места“, „216 000 лв.“, „1,6 m/s“, „20%“ — цифрите
+ *  са едно и също нещо, както и да са записани наоколо.
+ * ------------------------------------------------------------------ */
+function chisla(tekst, edno){
+  /*  Запетаята значи две различни неща: в „1,6“ е десетична, а в
+      „36, 54, 90“ дели числата. Решава се по това колко числа чакаме:
+      при един отговор запетаята е десетична, при няколко — разделител.  */
+  let t = String(tekst);
+  t = edno ? t.replace(/\s/g, '').replace(/,/g, '.')
+           : t.replace(/,/g, ' ').replace(/(\d)[  ](?=\d{3}\b)/g, '$1');
+  return (t.match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g) || []).map(s => {
+    if(s.indexOf('/') > -1){
+      const [a, b] = s.split('/');
+      return Number(a) / Number(b);
+    }
+    return Number(s);
+  });
+}
+
+function verenRed(r, dadeno){
+  const edno = r.otgovor.length === 1;
+  const moite = chisla(dadeno, edno);
+  const tryabva = r.otgovor.map(o => chisla(o, true)[0]);
+  if(!moite.length) return false;
+  if(tryabva.length === 1) return Math.abs(moite[0] - tryabva[0]) < 1e-9;
+  const sort = a => a.slice().sort((p, q) => p - q);
+  if(moite.length !== tryabva.length) return false;
+  const A = sort(moite), B = sort(tryabva);
+  return A.every((v, i) => Math.abs(v - B[i]) < 1e-9);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Предаване
+ * ------------------------------------------------------------------ */
+function predaiModul1(samo){
+  if(predaden1) return;
+  predaden1 = true;
+  document.getElementById('modul1').classList.add('zakluchen');
+  document.getElementById('predaiM1').disabled = true;
+  document.getElementById('modul2').hidden = false;
+  trugni(2);
+  karajVreme(2, () => predaiModul2(true));
+  risuvaiModul2();
+  document.getElementById('modul2').scrollIntoView({behavior: 'smooth'});
+  if(samo){
+    const n = document.getElementById('saveNote');
+    n.textContent = 'Времето за първия модул свърши — предаден е сам.';
+    n.hidden = false;
+  }
+}
+
+function sbiraiModul1(){
+  const zapisi = [];
+  let tochki = 0;
+  MC.forEach(z => {
+    const pick = (z.n in izbrano) ? izbrano[z.n] : null;
+    const veren = pick === z.veren;
+    if(veren) tochki += z.tochki;
+    zapisi.push({id: 'q' + z.n, kind: 'mc', prompt: 'Задача ' + z.n,
+      earned: veren ? z.tochki : 0, max: z.tochki, correct: veren,
+      options: z.opts, correctIndex: z.veren, chosenIndex: pick,
+      correctAnswer: z.opts[z.veren]});
+  });
+  REDOVE.forEach(r => {
+    const pole = document.querySelector('input[data-red="' + r.etiket + '"]');
+    const dadeno = pole ? pole.value.trim() : '';
+    const veren = dadeno !== '' && verenRed(r, dadeno);
+    if(veren) tochki += r.tochki;
+    zapisi.push({id: 'q' + r.etiket, kind: 'free',
+      prompt: 'Задача ' + r.etiket, earned: veren ? r.tochki : 0,
+      max: r.tochki, correct: veren, studentAnswer: dadeno || '(няма отговор)',
+      correctAnswer: r.pokazvan});
+    if(pole){
+      pole.closest('tr').classList.add(veren ? 'vyarno-red' : 'greshno-red');
+    }
+  });
+  return {tochki: tochki, zapisi: zapisi};
+}
+
+async function predaiModul2(samo){
+  if(predaden2) return;
+  predaden2 = true;
+  document.getElementById('modul2').classList.add('zakluchen');
+  document.getElementById('predaiM2').disabled = true;
+
+  const m1 = sbiraiModul1();
+  const svobodni = [];
+  MODUL2.forEach(z => {
+    z.podtochki.forEach(p => {
+      const pole = document.getElementById('m2-' + z.n + p.bukva);
+      svobodni.push({id: 'q' + z.n + p.bukva, taskId: 'q' + z.n,
+        points: p.tochki, prompt: 'Задача ' + z.n + ' ' + p.bukva + ') ' +
+        p.vupros, studentAnswer: (pole && pole.value.trim()) ||
+        '(няма отговор)', solution: p.otgovor});
+    });
+  });
+
+  const panel = document.getElementById('resultPanel');
+  panel.hidden = false;
+  document.getElementById('rezZaglavie').textContent = 'Матурата е предадена';
+  document.getElementById('rezTekst').innerHTML =
+    'Първи модул: <b>' + m1.tochki + ' от ' + M1_TOCHKI + ' точки</b>. ' +
+    'Вторият модул (' + M2_TOCHKI + ' точки) отива при учителя за проверка.' +
+    (samo ? ' Времето свърши — предаде се сам.' : '');
+  document.getElementById('rezKlyuch').innerHTML =
+    '<p class="klyuch-red">Верните отговори на първия модул са отбелязани '
+    + 'по-горе: зелено е вярно, червено — сгрешено.</p>';
+  MC.forEach(z => {
+    const kart = document.getElementById('q' + z.n);
+    if(!kart) return;
+    kart.querySelectorAll('.choice').forEach((b, i) => {
+      if(i === z.veren) b.classList.add('correct');
+      else if(izbrano[z.n] === i) b.classList.add('wrong');
+    });
+  });
+  panel.scrollIntoView({behavior: 'smooth'});
+
+  const note = document.getElementById('saveNote');
+  try{
+    await TLA.saveAttempt(SLUG, {
+      autoScore: m1.tochki, autoMax: M1_TOCHKI,
+      manualMax: M2_TOCHKI, records: m1.zapisi, part2: svobodni
+    });
+    note.textContent = '✓ Резултатът е записан в профила ти.';
+  } catch (err) {
+    note.textContent = 'Резултатът не беше записан: ' + (err.message || err);
+  }
+  note.hidden = false;
+}
+
+/* ------------------------------------------------------------------ */
+document.getElementById('signOutBtn')
+  .addEventListener('click', () => TLA.signOut());
+
+function pochni(){
+  document.getElementById('startKart').hidden = true;
+  document.getElementById('modul1').hidden = false;
+  trugni(1);
+  karajVreme(1, () => predaiModul1(true));
+}
+
+(async function(){
+  const gate = document.getElementById('gate');
+  const sheet = document.getElementById('sheet');
+  if(typeof TLA === 'undefined' || !TLA.isConfigured()){
+    gate.textContent = 'Няма връзка с платформата. Отворете матурата отново по-късно.';
+    gate.hidden = false;
+    return;
+  }
+  const auth = await TLA.requireAuth();
+  if(!auth) return;
+  sheet.hidden = false;
+  risuvaiMC();
+  risuvaiSvobodni();
+  document.getElementById('startM1').addEventListener('click', pochni);
+  document.getElementById('predaiM1').addEventListener('click',
+    () => predaiModul1(false));
+  document.getElementById('predaiM2').addEventListener('click',
+    () => predaiModul2(false));
+  /*  Ако времето на първия модул вече е текло, продължава оттам.  */
+  if(localStorage.getItem(kluch(1))) pochni();
+})();
+</script>
+
+<p class="page-legal">© 2026 The Light Academy. Всички права запазени.</p>
+</body>
+</html>
